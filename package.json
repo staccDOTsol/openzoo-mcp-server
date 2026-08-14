@@ -1,0 +1,29 @@
+{
+  "name": "openzoo-mcp-server",
+  "version": "0.2.0",
+  "private": true,
+  "description": "Hosted remote MCP server for openzoo.fun — Streamable HTTP at https://mcp.openzoo.fun/mcp. Per-client derived wallets (zoo_wallet) for uncapped paid calls, plus a house-wallet demo tier; graduate to `npx openzoo` locally for unmetered use.",
+  "license": "MIT",
+  "type": "module",
+  "main": "index.js",
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "start": "node index.js",
+    "test": "node --test test/*.test.js"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.12.0",
+    "@solana/web3.js": "^1.98.0",
+    "bs58": "^4.0.1",
+    "express": "^4.21.0",
+    "openzoo": "^0.1.1",
+    "zod": "^3.24.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/staccDOTsol/openzoo-mcp-server.git"
+  },
+  "homepage": "https://openzoo.fun"
+}
