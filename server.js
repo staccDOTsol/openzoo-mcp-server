@@ -67,9 +67,10 @@ app.get('/', (_req, res) => {
   res.json({
     name: 'openzoo hosted MCP',
     endpoint: 'POST /mcp (Streamable HTTP)',
-    tools: ['zoo_models', 'zoo_quote', 'zoo_wallet', 'zoo_ask'],
+    tools: ['zoo_models', 'zoo_quote', 'zoo_payment_tokens', 'zoo_wallet', 'zoo_ask'],
     docs: 'https://openzoo.fun · https://www.npmjs.com/package/openzoo',
-    note: 'zoo_wallet gives you your own wallet (fund with a few cents of USDC) for uncapped zoo_ask; '
+    note: 'zoo_payment_tokens lists every asset accepted for payment (USDC always works); '
+      + 'zoo_wallet gives you your own wallet for uncapped zoo_ask; '
       + 'without a wallet_id, zoo_ask runs on the capped house-wallet demo tier. '
       + 'Unmetered: `npx openzoo` locally, keys stay yours.',
   });
