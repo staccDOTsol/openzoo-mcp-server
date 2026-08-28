@@ -16,11 +16,21 @@ const app = express();
 app.set('trust proxy', true); // Fly edge sets X-Forwarded-For
 app.use(express.json({ limit: '8mb' })); // corpus cap is 2M chars; 8mb leaves JSON headroom
 
-/** Per-client cap key: originating IP + MCP session id when the client sends one. */
+/**
+ * Per-client cap key: originating IP ONLY.
+ *
+ * This used to be `ip|mcp-session-id`, and the session id is a header the
+ * CLIENT chooses. Rotating it produced a brand new $0.10 budget on every
+ * request, so a single machine could drain the whole $5/day shared tier in
+ * about fifty calls without doing anything clever. A budget key has to be
+ * something the spender cannot mint.
+ *
+ * IP is not perfect — NAT shares it, a determined abuser rents addresses — but
+ * it costs something to rotate, which is the entire property that was missing.
+ */
 function clientKey(req) {
   const ip = (req.headers['x-forwarded-for'] || '').split(',')[0].trim() || req.socket.remoteAddress || 'unknown';
-  const sess = req.headers['mcp-session-id'] || '';
-  return `${ip}|${sess}`;
+  return ip;
 }
 
 app.get('/health', (_req, res) => {
